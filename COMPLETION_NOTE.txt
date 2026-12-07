@@ -2,7 +2,7 @@ COMPLETION NOTE
 ============================================================
 Project Name : Growth Ecommerce Store Global – Responsive Dashboard UI
 Job ID       : 1S8e1o2e284Ah70FxeUY
-Repository   : [Add your authorized GitHub repository URL here before submission]
+Repository   : https://github.com/ambatipranav6543/growth-ecommerce-dashboard
 
 1. IMPLEMENTED FEATURES
 - Responsive single-page sales overview dashboard for November 2026 in INR (₹).
@@ -46,5 +46,5 @@ Repository   : [Add your authorized GitHub repository URL here before submission
   * screenshots/mobile_390.png
 
 5. PROJECT STATUS & SUBMISSION NOTES
-- Final Project Status: Implementation, production build, live responsive browser testing, and screenshot capture are complete.
-- Remaining Submission Steps: Push the repository to an authorized GitHub account (excluding node_modules, dist, and local screenshots), replace the Repository URL placeholder above with the live GitHub URL, and upload README.md, COMPLETION_NOTE.txt, and the three screenshots to the Google Drive submission folder.
+- Final Project Status: Implementation, production build, responsive browser testing, and GitHub push to master are complete.
+- Remaining Submission Steps: Upload README.md, COMPLETION_NOTE.txt, and the three screenshots (desktop_1440.png, tablet_768.png, mobile_390.png) to a Google Drive folder with reviewer Viewer access, and submit the GitHub and Google Drive links through SkillNexa.
