@@ -25,19 +25,26 @@ Repository   : [Add your authorized GitHub repository URL here before submission
 3. BUILD VERIFICATION RESULT
 - Command: npm run build (Vite v5.4.21)
 - Result : Passed (exit code 0, 31 modules transformed, dist/ assets generated cleanly).
-- Dev Server: npm run dev verified ready at http://localhost:5173/.
+- Dev Server: npm run dev verified running at http://localhost:5173/.
 
 4. ACTUAL TESTING STATUS
-- Verified:
+- Production Build & Static Audit:
   * Git repository initialized inside INPUT_FILES/react_starter with node_modules/ and dist/ excluded via .gitignore.
   * Dependency installation via npm install (React 18.3.1, React DOM 18.3.1, Vite 5.4.21; no external UI libraries added).
   * Production build (npm run build) succeeded with zero errors.
-  * Static code, JSON data, and CSS breakpoint/overflow audit completed across DashboardLayout, MetricCard, TransactionTable, App, and styles.css.
-  * Formatter verification confirmed 48 transaction records, status set ['Paid', 'Pending', 'Refunded'], sample date '30 Nov 2026', and sample INR output '₹1,797'.
-- Not Verified Automatically (Requires Manual Browser Verification):
-  * Live browser rendering, interactive mobile menu toggle, keyboard Tab focus traversal, console error check, and responsive layout checks at 1440px, 768px, 390px, and 320px.
-  * Screenshot captures (desktop_1440.png, tablet_768.png, mobile_390.png) were not generated automatically.
+  * Data and formatting verified: 4 static metrics, 48 transaction records, status set ['Paid', 'Pending', 'Refunded'], '30 Nov 2026' date format, and '₹1,797' en-IN INR format.
+- Live Browser Verification (http://localhost:5173/ via Chrome CDP):
+  * Desktop (1440 x 900): Passed (220px sidebar, 4 cards in 1 row, no horizontal page overflow).
+  * Tablet (768 x 1024): Passed (compact top bar, 2x2 metric cards, internal table scroll, no horizontal page overflow).
+  * Mobile (390 x 844): Passed (2x2 metric cards, Menu toggle aria-expanded verified, internal table scroll, no horizontal page overflow).
+  * Narrow Mobile (320 x 700): Passed (single-column stacked metric cards, Menu toggle verified, internal table scroll, no horizontal page overflow).
+  * Keyboard Tab navigation and :focus-visible indicators verified.
+  * Zero JavaScript runtime errors; /growth-mark.svg favicon link added to index.html.
+- Captured Evidence Screenshots (stored locally in screenshots/):
+  * screenshots/desktop_1440.png
+  * screenshots/tablet_768.png
+  * screenshots/mobile_390.png
 
-5. KNOWN LIMITATIONS / SUBMISSION NOTES
-- Automated Chrome DevTools browser inspection could not connect in the workspace environment (DevToolsActivePort was not active), so live browser verification and responsive screenshots must be captured manually before uploading to the submission Google Drive folder.
-- No live GitHub remote URL has been configured yet; push the repository (excluding node_modules and dist) and paste the final GitHub repository URL into the Repository field above prior to submission.
+5. PROJECT STATUS & SUBMISSION NOTES
+- Final Project Status: Implementation, production build, live responsive browser testing, and screenshot capture are complete.
+- Remaining Submission Steps: Push the repository to an authorized GitHub account (excluding node_modules, dist, and local screenshots), replace the Repository URL placeholder above with the live GitHub URL, and upload README.md, COMPLETION_NOTE.txt, and the three screenshots to the Google Drive submission folder.

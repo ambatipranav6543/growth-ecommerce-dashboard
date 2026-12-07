@@ -91,7 +91,19 @@ react_starter/
   - `Pending orders`: `10`
 - **`src/transactions.json`:** 48 mock sales records ordered latest-first (`GT-26001` on `2026-11-30` to `GT-26048` on `2026-11-07`), each containing `id`, `date` (ISO `YYYY-MM-DD`), `product`, `quantity` (integer), `amount` (INR integer), and `status` (`Paid`, `Pending`, or `Refunded`). Data is displayed without modification or client-side recalculation.
 
-## Verification Notes
+## Verification Results
 
-- `npm install` and `npm run build` (`vite build`) completed cleanly with exit code `0`.
-- Live browser visual checks and screenshot captures (`desktop_1440.png`, `tablet_768.png`, `mobile_390.png`) were not automated in the build environment because Chrome DevTools remote debugging was unavailable; manual browser verification at `1440px`, `768px`, `390px`, and `320px` is required before submission.
+- **Production Build (`npm run build`):** Exited with code `0` (`vite v5.4.21`, `31` modules transformed, zero build errors).
+- **Live Browser Responsive Verification (`http://localhost:5173/` via Chrome CDP):**
+  - Desktop (`1440 × 900`) – Passed (`220px` sidebar, 4 cards in 1 row, no horizontal page overflow).
+  - Tablet (`768 × 1024`) – Passed (compact top bar, 2×2 metric cards, no horizontal page overflow).
+  - Mobile (`390 × 844`) – Passed (2×2 metric cards, no horizontal page overflow).
+  - Narrow mobile (`320 × 700`) – Passed (single-column stacked metric cards, no horizontal page overflow).
+  - Mobile navigation (`Menu` / `Close` toggle) tested successfully (`aria-expanded` toggles `"false"` / `"true"`).
+  - Transaction table scrolling tested successfully inside `.table-scroll-container` with all 6 columns and all 48 records accessible.
+  - Keyboard `Tab` navigation and `:focus-visible` indicators verified.
+  - No JavaScript runtime errors in the browser console.
+- **Captured Responsive Evidence Files (for submission):**
+  - `screenshots/desktop_1440.png`
+  - `screenshots/tablet_768.png`
+  - `screenshots/mobile_390.png`
