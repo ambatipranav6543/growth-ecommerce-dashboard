@@ -32,7 +32,11 @@ export default function TransactionTable({ transactions }) {
   const headingId = useId();
 
   return (
-    <section className="transaction-card" aria-labelledby={headingId}>
+    <section
+      id="transactions"
+      className="transaction-card"
+      aria-labelledby={headingId}
+    >
       <header className="transaction-header">
         <h2 id={headingId}>Transaction log</h2>
         <p className="transaction-meta">

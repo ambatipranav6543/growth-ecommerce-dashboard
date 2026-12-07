@@ -47,6 +47,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -203,6 +213,11 @@ img {
   color: var(--color-white);
 }
 
+.nav-link:active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+}
+
 .nav-link--active {
   background-color: var(--color-nav-active);
   color: var(--color-white);
@@ -213,6 +228,7 @@ img {
 .dashboard-main {
   min-width: 0;
   padding: var(--space-8);
+  scroll-margin-top: var(--space-4);
 }
 
 .dashboard-grid {
@@ -286,6 +302,7 @@ img {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
+  scroll-margin-top: var(--space-4);
 }
 
 .transaction-header {

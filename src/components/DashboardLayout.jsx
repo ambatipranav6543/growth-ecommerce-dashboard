@@ -2,7 +2,20 @@ import React, { useId, useState } from 'react';
 
 export default function DashboardLayout({ children }) {
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
   const navId = useId();
+
+  function handleNavClick(event, sectionId, targetId) {
+    event.preventDefault();
+    setActiveSection(sectionId);
+    setIsNavOpen(false);
+    window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  }
 
   return (
     <div className="dashboard-page">
@@ -41,15 +54,36 @@ export default function DashboardLayout({ children }) {
             <li>
               <a
                 href="#sales-overview"
-                className="nav-link nav-link--active"
-                aria-current="page"
-                onClick={() => setIsNavOpen(false)}
+                className={
+                  activeSection === 'overview'
+                    ? 'nav-link nav-link--active'
+                    : 'nav-link'
+                }
+                aria-current={activeSection === 'overview' ? 'page' : undefined}
+                onClick={(event) =>
+                  handleNavClick(event, 'overview', 'sales-overview')
+                }
               >
                 Overview
               </a>
             </li>
             <li>
-              <span className="nav-link">Sales workspace</span>
+              <a
+                href="#transactions"
+                className={
+                  activeSection === 'transactions'
+                    ? 'nav-link nav-link--active'
+                    : 'nav-link'
+                }
+                aria-current={
+                  activeSection === 'transactions' ? 'location' : undefined
+                }
+                onClick={(event) =>
+                  handleNavClick(event, 'transactions', 'transactions')
+                }
+              >
+                Sales workspace
+              </a>
             </li>
           </ul>
         </nav>
